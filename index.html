@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Projekt: Level-Up</title>
+  <meta name="description" content="Ein mobiles Rätselabenteuer mit vier Levels und einer finalen Überraschung." />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <section class="hero">
+      <p class="eyebrow">Digitale Geschenkmission</p>
+      <h1>Projekt: Level-Up</h1>
+      <p class="lead">Vier Tests. Vier Geschenke. Ein finales Upgrade. Diese erste Version ist bewusst mobil gedacht: große Buttons, klare Schritte und ein Abschluss, der sich gut auf dem Smartphone öffnen lässt.</p>
+
+      <div class="status" aria-label="Fortschritt">
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span id="levelLabel">Level 1 von 4</span>
+            <span id="progressLabel">25%</span>
+          </div>
+          <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+        </div>
+        <div class="badge" id="statusBadge">Start</div>
+      </div>
+    </section>
+
+    <main class="grid">
+      <section class="panel level active" id="level1">
+        <h2>Level 1 - Die Gedankensynchronisation</h2>
+        <p>Nutze die Hinweise unter den Bildern.</p>
+        <div class="cards" id="level1Cards"></div>
+        <div class="hint-stack" aria-label="Hinweise für Rätsel 1">
+          <p class="hint hint-secondary hidden" id="level1Tip1">Tipp 1: 06, 18, 21, 48</p>
+          <p class="hint hint-secondary hidden" id="level1Tip2">Tipp 2: Wenn es ein Datum ist, zählt der Tag.</p>
+          <p class="hint hint-secondary hidden" id="level1Tip3">Tipp 3: Jahrestag, Geburtstag, Kennenlerntag, Hausnummer.</p>
+        </div>
+        <button class="button hint-button" id="level1HintButton" type="button">Weiterer Tipp</button>
+        <div class="message" id="level1Message">Wähle das Bild mit der kleinsten zugeordneten Zahl zuerst.</div>
+      </section>
+
+      <section class="panel level" id="level2">
+        <h2>Level 2 - Die Spurensuche</h2>
+        <p>Finde das versteckte Wort im Bild</p>
+        <img class="level2-image" src="assets/images/baerber.jpg" alt="Rätselbild für Level 2" loading="lazy" />
+        <div class="input-row">
+          <input id="level2Input" type="text" placeholder="Lösung eingeben" autocomplete="off" />
+          <button class="button" id="level2Button" type="button">Prüfen</button>
+        </div>
+        <div class="message" id="level2Message"></div>
+      </section>
+
+      <section class="panel level" id="level3">
+        <h2>Level 3 - Der Druck-Test</h2>
+        <p>Ziehe den Regler Richtung 100% und halte den Druck stabil. Wenn du nicht nachlegst, fällt der Wert langsam wieder ab.</p>
+        <input id="pressureSlider" type="range" min="0" max="100" value="0" />
+        <div class="mini-meter">
+          <span>0%</span>
+          <span id="pressureValue">0%</span>
+          <span>100%</span>
+        </div>
+        <div class="message" id="level3Message">Bring die Effizienz auf 100%.</div>
+      </section>
+
+      <section class="panel level" id="level4">
+        <h2>Level 4 - Das Finale</h2>
+        <p>Wähle deinen nächsten Untergrund. Egal ob Halle oder Straße: Sobald du dich entscheidest, startet das Finale.</p>
+        <div class="choice-row">
+          <button class="choice" type="button" data-final-choice="volleyball">Hallenboden & Netz</button>
+          <button class="choice" type="button" data-final-choice="laufen">Asphalt & Trail</button>
+          <button class="choice secondary" type="button" data-final-choice="beides">Beides zusammen</button>
+          <button class="choice secondary" type="button" data-final-choice="upgrade">Neues Level</button>
+        </div>
+        <div class="message" id="level4Message">Eine gute Wahl bringt dich direkt zum Geschenk.</div>
+        <div class="reveal" id="finalReveal">
+          <strong>Test bestanden.</strong>
+          <p style="margin: 8px 0 0; color: var(--muted);">Du hast Geist, Blick, Druck und Bewegung gemeistert. Öffne jetzt die finale Karte und überreiche das physische Geschenk dazu.</p>
+          <div class="voucher show" id="voucherCard">
+            <h3>Gutschein für 1 Paar Sportschuhe deiner Wahl</h3>
+            <p>Ob Sprungkraft in der Halle oder Dämpfung auf der Strecke: das Upgrade ist freigeschaltet.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
