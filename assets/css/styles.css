@@ -306,6 +306,38 @@ h1 {
   border-radius: inherit;
 }
 
+.transition-overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(3, 11, 18, 0.68);
+  backdrop-filter: blur(6px);
+  z-index: 25;
+}
+
+.transition-overlay.hidden {
+  display: none;
+}
+
+.transition-card {
+  width: min(100%, 520px);
+  background: linear-gradient(180deg, rgba(13, 27, 42, 0.96), rgba(7, 18, 29, 0.96));
+  border: 1px solid rgba(116, 214, 255, 0.2);
+  border-radius: 28px;
+  padding: 28px 22px 22px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.transition-card p {
+  margin: 0 0 18px;
+  color: var(--text);
+  font-size: clamp(1rem, 3vw, 1.28rem);
+  line-height: 1.6;
+}
+
 .input-row {
   display: grid;
   gap: 12px;
@@ -376,11 +408,20 @@ input[type="range"] {
   padding: 18px;
   margin-top: 16px;
   display: none;
+  text-align: center;
 }
 
 .reveal.show {
   display: block;
   animation: pop 420ms ease both;
+}
+
+.final-gif {
+  display: block;
+  width: min(100%, 260px);
+  margin: 0 auto 12px;
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
 }
 
 .voucher {

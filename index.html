@@ -25,6 +25,13 @@
       </div>
     </section>
 
+    <div class="transition-overlay hidden" id="transitionOverlay" aria-live="polite">
+      <div class="transition-card">
+        <p id="transitionText">Gratulation! Zahlen anzuordnen war wichtig für Geschenk 1 - viel Spaß beim Öffnen.</p>
+        <button class="button" id="transitionButton" type="button">Weiter</button>
+      </div>
+    </div>
+
     <main class="grid">
       <section class="panel level active" id="level1">
         <h2>Level 1 - Die Gedankensynchronisation</h2>
@@ -51,34 +58,36 @@
       </section>
 
       <section class="panel level" id="level3">
-        <h2>Level 3 - Der Druck-Test</h2>
-        <p>Ziehe den Regler Richtung 100% und halte den Druck stabil. Wenn du nicht nachlegst, fällt der Wert langsam wieder ab.</p>
-        <input id="pressureSlider" type="range" min="0" max="100" value="0" />
-        <div class="mini-meter">
-          <span>0%</span>
-          <span id="pressureValue">0%</span>
-          <span>100%</span>
+        <h2>Bonuslevel: Öffne Geschenk 3</h2>
+        <p>Was kann man mit Geschenk 3 machen?</p>
+        <div class="input-row">
+          <input id="bonusLevelInput" type="text" placeholder="Lösung eingeben" autocomplete="off" />
+          <button class="button" id="bonusLevelButton" type="button">Prüfen</button>
         </div>
-        <div class="message" id="level3Message">Bring die Effizienz auf 100%.</div>
+        <div class="hint-stack" aria-label="Hinweise für Bonuslevel">
+          <p class="hint hint-secondary hidden" id="bonusTip1">Tipp 1: Es handelt sich um ein Verb.</p>
+          <p class="hint hint-secondary hidden" id="bonusTip2">Tipp 2: Man muss etwas in das Gerät rein machen.</p>
+          <p class="hint hint-secondary hidden" id="bonusTip3">Tipp 3: Denk an Handcreme.</p>
+          <p class="hint hint-secondary hidden" id="bonusTip4">Tipp 4: Frank'isches Verhalten.</p>
+        </div>
+        <button class="button hint-button" id="bonusHintButton" type="button">Weiterer Tipp</button>
+        <div class="message" id="level3Message">Finde das Wort</div>
       </section>
 
       <section class="panel level" id="level4">
-        <h2>Level 4 - Das Finale</h2>
-        <p>Wähle deinen nächsten Untergrund. Egal ob Halle oder Straße: Sobald du dich entscheidest, startet das Finale.</p>
-        <div class="choice-row">
-          <button class="choice" type="button" data-final-choice="volleyball">Hallenboden & Netz</button>
-          <button class="choice" type="button" data-final-choice="laufen">Asphalt & Trail</button>
-          <button class="choice secondary" type="button" data-final-choice="beides">Beides zusammen</button>
-          <button class="choice secondary" type="button" data-final-choice="upgrade">Neues Level</button>
+        <h2>Geschenk 4 - Das finale Rätsel</h2>
+        <div class="input-row">
+          <input id="finalWordInput" type="text" placeholder="Lösung eingeben" autocomplete="off" />
+          <button class="button" id="finalWordButton" type="button">Prüfen</button>
         </div>
-        <div class="message" id="level4Message">Eine gute Wahl bringt dich direkt zum Geschenk.</div>
+        <div class="hint-stack" aria-label="Hinweise für Geschenk 4">
+          <p class="hint hint-secondary hidden" id="finalWordTip">Tipp: Ich schrei vor Glück</p>
+        </div>
+        <button class="button hint-button" id="finalWordHintButton" type="button">Weiterer Tipp</button>
+        <div class="message" id="level4Message">Finde das Wort</div>
         <div class="reveal" id="finalReveal">
-          <strong>Test bestanden.</strong>
-          <p style="margin: 8px 0 0; color: var(--muted);">Du hast Geist, Blick, Druck und Bewegung gemeistert. Öffne jetzt die finale Karte und überreiche das physische Geschenk dazu.</p>
-          <div class="voucher show" id="voucherCard">
-            <h3>Gutschein für 1 Paar Sportschuhe deiner Wahl</h3>
-            <p>Ob Sprungkraft in der Halle oder Dämpfung auf der Strecke: das Upgrade ist freigeschaltet.</p>
-          </div>
+          <img class="final-gif" src="https://i.pinimg.com/originals/f2/ea/a7/f2eaa7f154a07f11178642f22c54efb3.gif" alt="Feier-Gif" />
+          <strong>Alles Gute Bert :* - Representativ für die Crocs bekommst du einen Gutschein für deine nächsten Volleyball oder Laufschuhe deiner Wahl!</strong>
         </div>
       </section>
     </main>

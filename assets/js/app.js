@@ -14,9 +14,17 @@ const level4Message = document.getElementById("level4Message");
 const level2Input = document.getElementById("level2Input");
 const level2Button = document.getElementById("level2Button");
 const level1HintButton = document.getElementById("level1HintButton");
-const pressureSlider = document.getElementById("pressureSlider");
-const pressureValue = document.getElementById("pressureValue");
 const finalReveal = document.getElementById("finalReveal");
+const transitionOverlay = document.getElementById("transitionOverlay");
+const transitionText = document.getElementById("transitionText");
+const transitionButton = document.getElementById("transitionButton");
+const bonusLevelInput = document.getElementById("bonusLevelInput");
+const bonusLevelButton = document.getElementById("bonusLevelButton");
+const bonusHintButton = document.getElementById("bonusHintButton");
+const finalWordInput = document.getElementById("finalWordInput");
+const finalWordButton = document.getElementById("finalWordButton");
+const finalWordHintButton = document.getElementById("finalWordHintButton");
+const finalWordTip = document.getElementById("finalWordTip");
 
 const level1Hints = [
   document.getElementById("level1Tip1"),
@@ -24,26 +32,42 @@ const level1Hints = [
   document.getElementById("level1Tip3"),
 ];
 
+const bonusHints = [
+  document.getElementById("bonusTip1"),
+  document.getElementById("bonusTip2"),
+  document.getElementById("bonusTip3"),
+  document.getElementById("bonusTip4"),
+];
+
 let currentLevelIndex = 0;
 let sequenceIndex = 0;
 let level1HintIndex = 0;
 let level1CorrectStreak = 0;
 let level1WrongStreak = 0;
-let pressureTimer = null;
-let activePressure = 0;
+let bonusHintIndex = 0;
+let pendingTransitionLevel = null;
 let confettiTimer = null;
 
 function setLevel(index) {
   currentLevelIndex = index;
+  pendingTransitionLevel = null;
+  transitionOverlay.classList.add("hidden");
+
+  if (index === 2) {
+    bonusHintIndex = 0;
+    bonusHints.forEach((hint) => hint.classList.add("hidden"));
+    updateBonusHintButton();
+  }
+
   levelOrder.forEach((id, currentIndex) => {
     document.getElementById(id).classList.toggle("active", currentIndex === index);
   });
 
   const percent = Math.round(((index + 1) / levelOrder.length) * 100);
-  levelLabel.textContent = `Level ${index + 1} von 4`;
+  levelLabel.textContent = `Level ${index + 1} von ${levelOrder.length}`;
   progressLabel.textContent = `${percent}%`;
   progressBar.style.width = `${percent}%`;
-  statusBadge.textContent = ["Start", "Analyse", "Druck", "Finale"][index];
+  statusBadge.textContent = ["Start", "Analyse", "Bonus", "Finale"][index];
 }
 
 function showMessage(element, text, state) {
@@ -85,6 +109,17 @@ function updateLevel1HintButton() {
   level1HintButton.textContent = "Weiterer Tipp";
 }
 
+function updateBonusHintButton() {
+  if (bonusHintIndex >= bonusHints.length) {
+    bonusHintButton.disabled = true;
+    bonusHintButton.textContent = "Keine weiteren Tipps";
+    return;
+  }
+
+  bonusHintButton.disabled = false;
+  bonusHintButton.textContent = "Weiterer Tipp";
+}
+
 function revealNextLevel1Hint() {
   if (level1HintIndex >= level1Hints.length) {
     updateLevel1HintButton();
@@ -94,6 +129,32 @@ function revealNextLevel1Hint() {
   level1Hints[level1HintIndex].classList.remove("hidden");
   level1HintIndex += 1;
   updateLevel1HintButton();
+}
+
+function revealNextBonusHint() {
+  if (bonusHintIndex >= bonusHints.length) {
+    updateBonusHintButton();
+    return;
+  }
+
+  bonusHints[bonusHintIndex].classList.remove("hidden");
+  bonusHintIndex += 1;
+  updateBonusHintButton();
+}
+
+function showTransition(message, nextLevelIndex) {
+  transitionText.textContent = message;
+  pendingTransitionLevel = nextLevelIndex;
+  transitionOverlay.classList.remove("hidden");
+}
+
+function advanceTransition() {
+  if (pendingTransitionLevel === null) {
+    return;
+  }
+
+  transitionOverlay.classList.add("hidden");
+  setLevel(pendingTransitionLevel);
 }
 
 function hammingDistance(left, right) {
@@ -152,7 +213,7 @@ function buildLevel1Cards() {
 
         if (sequenceIndex === storylinePictograms.length) {
           showMessage(level1Message, getLevel1Feedback(true), "ok");
-          setTimeout(() => setLevel(1), 650);
+          setTimeout(() => showTransition("Gratulation! Zahlen anzuordnen wird wichtig für Geschenk 1 - viel Spaß beim Öffnen.", 1), 650);
         } else {
           showMessage(level1Message, getLevel1Feedback(true), "ok");
         }
@@ -178,7 +239,7 @@ function finishLevel2() {
 
   if (isCorrect) {
     showMessage(level2Message, "Fall gelöst. Deine Beobachtungsgabe ist legendär.", "ok");
-    setTimeout(() => setLevel(2), 700);
+    setTimeout(() => showTransition("Welch Adlerauge, Bärberbert! Deine Sehkraft wird auch relevant bei Geschenk 2, was du nun öffnen kannst!", 2), 700);
     return;
   }
 
@@ -193,46 +254,50 @@ function finishLevel2() {
   }
 }
 
-function stopPressureDecay() {
-  if (pressureTimer) {
-    clearInterval(pressureTimer);
+function finishBonusLevel() {
+  const value = bonusLevelInput.value.trim().toLowerCase();
+
+  if (value === "quetschen") {
+    showMessage(level3Message, "Richtig! Man kann mit Geschenk 3 quetschen. Bonuslevel geschafft.", "ok");
+    setTimeout(() => setLevel(3), 900);
+    return;
   }
-  pressureTimer = setInterval(() => {
-    if (currentLevelIndex !== 2) {
-      return;
-    }
 
-    activePressure = Math.max(0, activePressure - 1);
-    pressureSlider.value = String(activePressure);
-    pressureValue.textContent = `${activePressure}%`;
-    if (activePressure < 85) {
-      showMessage(level3Message, "Der Druck fällt wieder ab. Halte nach und bring ihn zurück auf 100%.", "warn");
-    }
+  if (value && hammingDistance(value, "quetschen") <= 2) {
+    showMessage(level3Message, "Fast! Achte noch auf die richtige Schreibweise.", "warn");
+    return;
+  }
 
-    if (activePressure === 0) {
-      showMessage(level3Message, "Starte nochmal und arbeite dich zurück hoch.", "warn");
-    }
-  }, 250);
+  showMessage(level3Message, "Das ist nicht die passende Antwort. Versuch es erneut.", "warn");
 }
 
-function finishPressure() {
-  if (activePressure >= 100) {
-    showMessage(level3Message, "Effizienz-Test mit Auszeichnung bestanden.", "ok");
-    setTimeout(() => setLevel(3), 700);
-  }
+function revealFinalHint() {
+  finalWordTip.classList.remove("hidden");
 }
 
-function triggerFinal(choice) {
-  showMessage(level4Message, `Entscheidung gespeichert: ${choice}. Das Finale wird freigeschaltet.`, "ok");
-  finalReveal.classList.add("show");
-  createConfetti();
-  if (window.canvasConfetti) {
-    window.canvasConfetti({
-      particleCount: 120,
-      spread: 80,
-      origin: { y: 0.7 },
-    });
+function finishFinalWord() {
+  const value = finalWordInput.value.trim().toLowerCase();
+
+  if (value === "schuhe") {
+    showMessage(level4Message, "Richtig! Geschenk 4 geöffnet.", "ok");
+    finalReveal.classList.add("show");
+    createConfetti();
+    if (window.canvasConfetti) {
+      window.canvasConfetti({
+        particleCount: 120,
+        spread: 80,
+        origin: { y: 0.7 },
+      });
+    }
+    return;
   }
+
+  if (value && hammingDistance(value, "schuhe") <= 2) {
+    showMessage(level4Message, "Fast! Achte noch auf die richtige Schreibweise.", "warn");
+    return;
+  }
+
+  showMessage(level4Message, "Das war nicht das gesuchte Wort. Versuch es erneut.", "warn");
 }
 
 level2Button.addEventListener("click", finishLevel2);
@@ -243,25 +308,28 @@ level2Input.addEventListener("keydown", (event) => {
   }
 });
 
-pressureSlider.addEventListener("input", () => {
-  activePressure = Number(pressureSlider.value);
-  pressureValue.textContent = `${activePressure}%`;
-  if (activePressure < 100) {
-    showMessage(level3Message, "Noch nicht ganz. Zieh weiter Richtung 100%.", "warn");
-  }
-
-  if (activePressure >= 100) {
-    finishPressure();
+bonusLevelButton.addEventListener("click", finishBonusLevel);
+bonusHintButton.addEventListener("click", revealNextBonusHint);
+bonusLevelInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    finishBonusLevel();
   }
 });
-
-document.querySelectorAll("[data-final-choice]").forEach((button) => {
-  button.addEventListener("click", () => triggerFinal(button.dataset.finalChoice));
+finalWordButton.addEventListener("click", finishFinalWord);
+finalWordHintButton.addEventListener("click", revealFinalHint);
+finalWordInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    finishFinalWord();
+  }
 });
+transitionButton.addEventListener("click", advanceTransition);
+
+bonusHints.forEach((hint) => hint.classList.add("hidden"));
+finalWordTip.classList.add("hidden");
+updateBonusHintButton();
 
 buildLevel1Cards();
 setLevel(0);
-stopPressureDecay();
 
 window.canvasConfetti = null;
 const confettiScript = document.createElement("script");
